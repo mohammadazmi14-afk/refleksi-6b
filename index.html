@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refleksi Akhir Semester Wali Murid | Kelas 6B MIS Terpadu Tunas Cendekia</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Lexend -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti CDN for Success Celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Lexend"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            teal: '#0F766E',
+                            tealLight: '#14B8A6',
+                            emerald: '#10B981',
+                            navy: '#0F172A',
+                            gold: '#D97706',
+                            goldLight: '#FDE68A',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Digital Geometric Background Pattern */
+        body {
+            background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 50%, #f8fafc 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .bg-grid-pattern {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                radial-gradient(rgba(15, 118, 110, 0.08) 1.5px, transparent 1.5px),
+                linear-gradient(to right, rgba(15, 118, 110, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 118, 110, 0.03) 1px, transparent 1px);
+            background-size: 32px 32px, 64px 64px, 64px 64px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Soft Ambient Blobs */
+        .ambient-blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.45;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 20px 40px -15px rgba(15, 118, 110, 0.12), 0 0 1px 0 rgba(15, 118, 110, 0.1);
+        }
+
+        /* Step Transition Animations */
+        .step-panel {
+            display: none;
+            animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .step-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Interactive Rating Button Styles */
+        .rating-btn {
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .rating-btn:hover {
+            transform: translateY(-2px);
+        }
+        .rating-btn.selected {
+            background: linear-gradient(135deg, #0F766E 0%, #10B981 100%);
+            color: white;
+            border-color: #0F766E;
+            box-shadow: 0 8px 18px -4px rgba(15, 118, 110, 0.35);
+            transform: translateY(-2px) scale(1.03);
+        }
+        .rating-btn.selected .rating-emoji {
+            transform: scale(1.18);
+        }
+        .rating-emoji {
+            transition: transform 0.2s ease;
+            display: inline-block;
+        }
+
+        /* Custom Focus Ring */
+        .form-input:focus {
+            outline: none;
+            border-color: #0F766E;
+            box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.18);
+        }
+
+        /* Custom Scrollbar for Code Block */
+        pre::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        pre::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-teal-100 selection:text-teal-900">
+
+    <!-- Background Decorations -->
+    <div class="bg-grid-pattern"></div>
+    <div class="ambient-blob w-72 h-72 bg-teal-300 top-[-40px] left-[-40px]"></div>
+    <div class="ambient-blob w-80 h-80 bg-emerald-200 bottom-[-60px] right-[-40px]"></div>
+    <div class="ambient-blob w-60 h-60 bg-amber-100 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 max-w-2xl mx-auto px-4 py-6 sm:py-10 min-h-screen flex flex-col justify-between">
+        <div>
+            <!-- Header Card -->
+            <header class="glass-card rounded-3xl p-6 sm:p-8 mb-6 relative overflow-hidden">
+                <!-- Decorative Accent Line -->
+                <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-teal via-brand-emerald to-amber-400"></div>
+                
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200/80 text-brand-teal text-xs font-semibold tracking-wide">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span>Tahun Ajaran 2026/2027</span>
+                    </div>
+                    <div id="modeBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-amber-700 text-[11px] font-medium">
+                        <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                        <span>Mode Demo (Lokal)</span>
+                    </div>
+                </div>
+
+                <h1 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 leading-tight mb-2">
+                    Refleksi Akhir Semester <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-teal to-brand-emerald">Wali Murid</span>
+                </h1>
+                <p class="text-sm sm:text-base font-medium text-brand-teal mb-4">
+                    Kelas 6B &bull; MIS Terpadu Tunas Cendekia (2026/2027)
+                </p>
+
+                <div class="bg-slate-50/80 border border-slate-200/70 rounded-2xl p-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    <p class="font-semibold text-slate-800 mb-1">Assalamu’alaikum Warahmatullahi Wabarakatuh,</p>
+                    <p>Ayah/Bunda hebat, tidak terasa ananda telah menyelesaikan perjalanan pembelajaran satu semester ini di kelas 6B. Melalui ruang refleksi digital ini, kami ingin mendengarkan cerita, apresiasi, serta masukan berharga Ayah/Bunda sebagai bahan evaluasi dan persiapan menyambut semester berikutnya.</p>
+                </div>
+            </header>
+
+            <!-- Main Form Card -->
+            <div class="glass-card rounded-3xl p-5 sm:p-8 shadow-xl relative">
+                
+                <!-- Progress Bar Header -->
+                <div id="progressContainer" class="mb-7">
+                    <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2">
+                        <span id="stepLabel" class="text-brand-teal">Bagian 1 dari 3: Data Diri</span>
+                        <span id="stepPercent">33%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden">
+                        <div id="progressBar" class="h-full bg-gradient-to-r from-brand-teal to-brand-emerald rounded-full transition-all duration-500 ease-out" style="width: 33%;"></div>
+                    </div>
+                    <!-- Step Dots -->
+                    <div class="flex justify-between mt-2.5 px-1">
+                        <div class="flex items-center gap-1.5 text-[11px] font-medium text-brand-teal" id="dot-1">
+                            <span class="w-5 h-5 rounded-full bg-brand-teal text-white flex items-center justify-center text-[10px]">1</span>
+                            <span class="hidden sm:inline">Data Diri</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 text-[11px] font-medium text-slate-400" id="dot-2">
+                            <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-[10px]">2</span>
+                            <span class="hidden sm:inline">Perkembangan</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 text-[11px] font-medium text-slate-400" id="dot-3">
+                            <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-[10px]">3</span>
+                            <span class="hidden sm:inline">Apresiasi & Doa</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inline Validation Alert Box (replaces alert()) -->
+                <div id="toastAlert" class="hidden mb-5 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm flex items-start gap-2.5 transition-all">
+                    <i data-lucide="alert-circle" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                    <span id="toastAlertText">Mohon lengkapi kolom yang wajib diisi.</span>
+                </div>
+
+                <form id="reflectionForm" novalidate>
+                    <!-- BAGIAN 1: DATA DIRI -->
+                    <section id="step-1" class="step-panel active space-y-5">
+                        <div class="flex items-center gap-2.5 pb-2 border-b border-slate-200/70">
+                            <div class="w-9 h-9 rounded-xl bg-teal-50 text-brand-teal flex items-center justify-center">
+                                <i data-lucide="user-check" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-display font-semibold text-slate-900 text-base sm:text-lg">Data Diri Wali Murid</h2>
+                                <p class="text-xs text-slate-500">Data dijaga kerahasiaannya & hanya untuk evaluasi kelas.</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="namaAnanda" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                Nama Siswa <span class="text-rose-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <i data-lucide="graduation-cap" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                <select id="namaAnanda" name="namaAnanda" required
+                                    class="form-input w-full pl-10 pr-10 py-3 rounded-xl bg-white/90 border border-slate-200 text-sm text-slate-800 transition appearance-none cursor-pointer">
+                                    <option value="" disabled selected>-- Pilih Nama Siswa --</option>
+                                    <option value="ABDUL MALIK AL HAKIM">ABDUL MALIK AL HAKIM</option>
+                                    <option value="AHMAD MUHAMMAD">AHMAD MUHAMMAD</option>
+                                    <option value="AMMAR ZAKY RAMADHAN">AMMAR ZAKY RAMADHAN</option>
+                                    <option value="ARGA ENDRIAN SAPUTRA">ARGA ENDRIAN SAPUTRA</option>
+                                    <option value="AZKA GIBRAN AL-ABBASYI">AZKA GIBRAN AL-ABBASYI</option>
+                                    <option value="BRAMA SETIA NUGRAHA">BRAMA SETIA NUGRAHA</option>
+                                    <option value="DHAFITHA NIZZA NUR AZIZAH">DHAFITHA NIZZA NUR AZIZAH</option>
+                                    <option value="FAISAL AGUSTIAN MUBARAK">FAISAL AGUSTIAN MUBARAK</option>
+                                    <option value="FIKRI HAMZAH">FIKRI HAMZAH</option>
+                                    <option value="IBRAHIMIQOLA AUFRIDA">IBRAHIMIQOLA AUFRIDA</option>
+                                    <option value="IRFAN">IRFAN</option>
+                                    <option value="ISMATUL MAULY">ISMATUL MAULY</option>
+                                    <option value="MUFIDA SAFA HAURA">MUFIDA SAFA HAURA</option>
+                                    <option value="MUHAMMAD ALTHAAF ABDUL AZIZ">MUHAMMAD ALTHAAF ABDUL AZIZ</option>
+                                    <option value="MUHAMMAD RIFFAT MUBAROK">MUHAMMAD RIFFAT MUBAROK</option>
+                                    <option value="NAFILAH UFAIROH TSARWAH">NAFILAH UFAIROH TSARWAH</option>
+                                    <option value="RASYA ZAHRA'TUL SAFIEA">RASYA ZAHRA'TUL SAFIEA</option>
+                                    <option value="RIVAN EKA AGUSTIAN">RIVAN EKA AGUSTIAN</option>
+                                    <option value="SHAFWA SAFRINA FAYZA">SHAFWA SAFRINA FAYZA</option>
+                                    <option value="ZAIDAN NADHIR ALGHAFFAR">ZAIDAN NADHIR ALGHAFFAR</option>
+                                    <option value="ZALFA ELVINA RIZKI">ZALFA ELVINA RIZKI</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="namaOrangTua" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                Nama Orang Tua <span class="text-rose-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                <input type="text" id="namaOrangTua" name="namaOrangTua" required placeholder="Masukkan nama lengkap Ayah/Bunda"
+                                    class="form-input w-full pl-10 pr-4 py-3 rounded-xl bg-white/90 border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 transition">
+                            </div>
+                        </div>
+
+                        <div class="pt-3 flex justify-end">
+                            <button type="button" onclick="nextStep(1)" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-gradient-to-r from-brand-teal to-brand-emerald text-white font-semibold text-sm shadow-lg shadow-teal-700/20 hover:opacity-95 active:scale-[0.99] transition">
+                                <span>Lanjut ke Bagian 2</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- BAGIAN 2: PERKEMBANGAN ANANDA -->
+                    <section id="step-2" class="step-panel space-y-6">
+                        <div class="flex items-center gap-2.5 pb-2 border-b border-slate-200/70">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-brand-emerald flex items-center justify-center">
+                                <i data-lucide="trending-up" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-display font-semibold text-slate-900 text-base sm:text-lg">Perkembangan & Kebiasaan</h2>
+                                <p class="text-xs text-slate-500">Pengamatan Ayah/Bunda selama semester ini di rumah.</p>
+                            </div>
+                        </div>
+
+                        <!-- Rating 1: Antusiasme Belajar -->
+                        <div class="bg-slate-50/70 p-4 rounded-2xl border border-slate-200/70">
+                            <label class="block text-sm font-semibold text-slate-800 mb-1">
+                                1. Antusiasme belajar ananda di rumah <span class="text-rose-500">*</span>
+                            </label>
+                            <p class="text-xs text-slate-500 mb-3">1 = Perlu banyak pendampingan &bull; 5 = Sangat mandiri & bersemangat</p>
+                            <input type="hidden" id="ratingBelajar" name="ratingBelajar" value="">
+                            <div class="grid grid-cols-5 gap-2" data-rating-group="ratingBelajar">
+                                <button type="button" data-value="1" class="rating-btn py-2.5 px-1 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1">
+                                    <span class="rating-emoji text-xl">🌱</span>
+                                    <span class="text-[11px] font-bold">1</span>
+                                </button>
+                                <button type="button" data-value="2" class="rating-btn py-2.5 px-1 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1">
+                                    <span class="rating-emoji text-xl">🙂</span>
+                                    <span class="text-[11px] font-bold">2</span>
+                                </button>
+                                <button type="button" data-value="3" class="rating-btn py-2.5 px-1 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1">
+                                    <span class="rating-emoji text-xl">😊</span>
+                                    <span class="text-[11px] font-bold">3</span>
+                                </button>
+                                <button type="button" data-value="4" class="rating-btn py-2.5 px-1 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1">
+                                    <span class="rating-emoji text-xl">🌟</span>
+                                    <span class="text-[11px] font-bold">4</span>
+                                </button>
+                                <button type="button" data-value="5" class="rating-btn py-2.5 px-1 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1">
+                                    <span class="rating-emoji text-xl">🚀</span>
+                                    <span class="text-[11px] font-bold">5</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Rating 2: Akhlak & Ibadah -->
+                        <div class="bg-slate-50/70 p-4 rounded-2xl border border-slate-200/70">
+                            <label class="block text-sm font-semibold text-slate-800 mb-1">
+                                2. Perkembangan akhlak & ibadah harian <span class="text-rose-500">*</span>
+                            </label>
+                            <p class="text-xs text-slate-500 mb-3">Salat 5 waktu, mengaji, & adab (1 = Sering diingatkan &bull; 5 = Kesadaran sendiri)</p>
+                            <input type="hidden" id="ratingAkhlak" name="ratingAkhlak" value="">
+                            <div class="grid grid-cols-5 gap-2" data-rating-group="ratingAkhlak">
+                                <button type="button" data-value="1" class="rating-btn py-2.5 px-1 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1">
+                                    <span class="rating-emoji text-xl">🤲</span>
+                                    <span class="text-[11px] font-bold">1</span>
+                                </button>
+                                <button type="button" data-value="2" class="rating-btn py-2.5 px-1 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1">
+                                    <span class="rating-emoji text-xl">✨</span>
+                                    <span class="text-[11px] font-bold">2</span>
+                                </button>
+                                <button type="button" data-value="3" class="rating-btn py-2.5 px-1 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1">
+                                    <span class="rating-emoji text-xl">🌿</span>
+                                    <span class="text-[11px] font-bold">3</span>
+                                </button>
+                                <button type="button" data-value="4" class="rating-btn py-2.5 px-1 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1">
+                                    <span class="rating-emoji text-xl">🌙</span>
+                                    <span class="text-[11px] font-bold">4</span>
+                                </button>
+                                <button type="button" data-value="5" class="rating-btn py-2.5 px-1 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1">
+                                    <span class="rating-emoji text-xl">💎</span>
+                                    <span class="text-[11px] font-bold">5</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="aktivitasFavorit" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                3. Pelajaran atau aktivitas favorit yang sering diceritakan ananda
+                            </label>
+                            <input type="text" id="aktivitasFavorit" name="aktivitasFavorit" placeholder="Contoh: Praktik IPA, Pramuka, Matematika, Tahfidz..."
+                                class="form-input w-full px-4 py-3 rounded-xl bg-white/90 border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 transition">
+                        </div>
+
+                        <div>
+                            <label for="tantanganBelajar" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                4. Tantangan atau kendala belajar di rumah selama satu semester ini
+                            </label>
+                            <textarea id="tantanganBelajar" name="tantanganBelajar" rows="3" placeholder="Ceritakan singkat jika ada kesulitan mengatur waktu, fokus, atau materi tertentu..."
+                                class="form-input w-full px-4 py-3 rounded-xl bg-white/90 border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 transition resize-none"></textarea>
+                        </div>
+
+                        <div class="pt-3 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
+                            <button type="button" onclick="prevStep(2)" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+                                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                                <span>Kembali</span>
+                            </button>
+                            <button type="button" onclick="nextStep(2)" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-gradient-to-r from-brand-teal to-brand-emerald text-white font-semibold text-sm shadow-lg shadow-teal-700/20 hover:opacity-95 active:scale-[0.99] transition">
+                                <span>Lanjut ke Bagian 3</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- BAGIAN 3: APRESIASI & SINERGI -->
+                    <section id="step-3" class="step-panel space-y-6">
+                        <div class="flex items-center gap-2.5 pb-2 border-b border-slate-200/70">
+                            <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                                <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-display font-semibold text-slate-900 text-base sm:text-lg">Apresiasi & Sinergi Akhir Semester</h2>
+                                <p class="text-xs text-slate-500">Langkah terakhir untuk memperkuat sinergi di semester berikutnya.</p>
+                            </div>
+                        </div>
+
+                        <!-- Rating 3: Komunikasi Wali Kelas -->
+                        <div class="bg-slate-50/70 p-4 rounded-2xl border border-slate-200/70">
+                            <label class="block text-sm font-semibold text-slate-800 mb-1">
+                                5. Komunikasi & pendampingan Wali Kelas 6B <span class="text-rose-500">*</span>
+                            </label>
+                            <p class="text-xs text-slate-500 mb-3">1 = Perlu ditingkatkan &bull; 5 = Sangat informatif & responsif</p>
+                            <input type="hidden" id="ratingWaliKelas" name="ratingWaliKelas" value="">
+                            <div class="grid grid-cols-5 gap-2" data-rating-group="ratingWaliKelas">
+                                <button type="button" data-value="1" class="rating-btn py-2.5 px-1 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1">
+                                    <span class="rating-emoji text-xl">⭐</span>
+                                    <span class="text-[11px] font-bold">1</span>
+                                </button>
+                                <button type="button" data-value="2" class="rating-btn py-2.5 px-1 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1">
+                                    <span class="rating-emoji text-xl">⭐⭐</span>
+                                    <span class="text-[11px] font-bold">2</span>
+                                </button>
+                                <button type="button" data-value="3" class="rating-btn py-2.5 px-1 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1">
+                                    <span class="rating-emoji text-xl">👍</span>
+                                    <span class="text-[11px] font-bold">3</span>
+                                </button>
+                                <button type="button" data-value="4" class="rating-btn py-2.5 px-1 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1">
+                                    <span class="rating-emoji text-xl">😊</span>
+                                    <span class="text-[11px] font-bold">4</span>
+                                </button>
+                                <button type="button" data-value="5" class="rating-btn py-2.5 px-1 rounded-xl border border-slate-200 bg-white flex flex-col items-center gap-1">
+                                    <span class="rating-emoji text-xl">🏆</span>
+                                    <span class="text-[11px] font-bold">5</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="apresiasi" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                6. Apresiasi untuk kegiatan atau program kelas 6B
+                            </label>
+                            <textarea id="apresiasi" name="apresiasi" rows="2" placeholder="Hal baik apa yang paling Ayah/Bunda rasakan semester ini?"
+                                class="form-input w-full px-4 py-3 rounded-xl bg-white/90 border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 transition resize-none"></textarea>
+                        </div>
+
+                        <div>
+                            <label for="saran" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                7. Saran & harapan untuk pembelajaran di semester berikutnya
+                            </label>
+                            <textarea id="saran" name="saran" rows="2" placeholder="Masukan untuk pembelajaran & pendampingan di semester berikutnya..."
+                                class="form-input w-full px-4 py-3 rounded-xl bg-white/90 border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 transition resize-none"></textarea>
+                        </div>
+
+                        <div>
+                            <label for="doaPesan" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                8. Satu pesan penyemangat atau doa terbaik untuk ananda
+                            </label>
+                            <textarea id="doaPesan" name="doaPesan" rows="2" placeholder="Tuliskan doa terbaik untuk masa depan ananda di kelas 6B..."
+                                class="form-input w-full px-4 py-3 rounded-xl bg-white/90 border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 transition resize-none"></textarea>
+                        </div>
+
+                        <div class="pt-3 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
+                            <button type="button" onclick="prevStep(3)" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+                                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                                <span>Kembali</span>
+                            </button>
+                            <button type="submit" id="submitBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-brand-teal to-brand-emerald text-white font-semibold text-sm shadow-lg shadow-teal-700/25 hover:opacity-95 active:scale-[0.99] transition">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>Kirim Refleksi Sekarang</span>
+                            </button>
+                        </div>
+                    </section>
+                </form>
+
+                <!-- SUCCESS SCREEN -->
+                <section id="successScreen" class="hidden text-center py-6 space-y-5">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-teal-100 to-emerald-100 border-4 border-white shadow-lg flex items-center justify-center text-brand-emerald">
+                        <i data-lucide="check-circle-2" class="w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display text-2xl font-bold text-slate-900 mb-2">Jazakumullahu Khairan!</h2>
+                        <p class="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+                            Terima kasih banyak atas waktu, apresiasi, dan doa terbaik untuk ananda <strong id="successStudentName" class="text-brand-teal"></strong>. Masukan Ayah/Bunda sangat berarti bagi kemajuan Kelas 6B.
+                        </p>
+                    </div>
+
+                    <div id="demoNotice" class="hidden max-w-md mx-auto p-3 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-800 text-xs">
+                        <strong>Info Mode Demo:</strong> Data berhasil disimpan sementara di browser (localStorage). Hubungkan ke Google Sheets menggunakan panduan di footer untuk penyimpanan online otomatis.
+                    </div>
+
+                    <!-- Summary Card -->
+                    <div class="max-w-md mx-auto bg-slate-50/90 border border-slate-200 rounded-2xl p-4 text-left text-xs space-y-2">
+                        <div class="flex justify-between border-b border-slate-200/70 pb-1.5">
+                            <span class="text-slate-500">Nama Orang Tua</span>
+                            <span id="summaryOrangTua" class="font-semibold text-slate-700">-</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-200/70 pb-1.5">
+                            <span class="text-slate-500">Skor Antusiasme</span>
+                            <span id="summaryBelajar" class="font-semibold text-brand-teal">-</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-200/70 pb-1.5">
+                            <span class="text-slate-500">Skor Akhlak & Ibadah</span>
+                            <span id="summaryAkhlak" class="font-semibold text-brand-teal">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Skor Komunikasi Kelas</span>
+                            <span id="summaryWaliKelas" class="font-semibold text-brand-teal">-</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                        <button type="button" onclick="copySummary()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs shadow-sm transition">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span id="copyBtnText">Salin Ringkasan</span>
+                        </button>
+                        <button type="button" onclick="resetForm()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-teal hover:bg-teal-800 text-white font-semibold text-xs shadow-sm transition">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            <span>Isi Refleksi Lainnya</span>
+                        </button>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-8 text-center text-xs text-slate-500 space-y-2 pb-4">
+            <p>&copy; 2026/2027 Kelas 6B &bull; MIS Terpadu Tunas Cendekia</p>
+            <button type="button" onclick="openGuideModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/70 hover:bg-white border border-slate-200/80 text-slate-600 hover:text-brand-teal font-medium transition shadow-sm">
+                <i data-lucide="table-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+                <span>Cara Hubungkan ke Google Sheets</span>
+            </button>
+        </footer>
+    </main>
+
+    <!-- MODAL: PANDUAN GOOGLE SHEETS -->
+    <div id="guideModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden animate-[fadeInUp_0.25s_ease-out]">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                        <i data-lucide="sheet" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-slate-800 text-base">Integrasi Google Sheets</h3>
+                </div>
+                <button type="button" onclick="closeGuideModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <ol class="list-decimal list-inside space-y-2">
+                    <li>Buat <strong>Google Sheets</strong> baru, lalu beri nama sheet pertama: <code class="px-1.5 py-0.5 rounded bg-slate-100 text-brand-teal font-mono text-xs">Refleksi6B</code></li>
+                    <li>Klik menu <strong>Ekstensi (Extensions) &rarr; Apps Script</strong>.</li>
+                    <li>Hapus semua kode yang ada, lalu <strong>salin & tempel</strong> kode berikut:</li>
+                </ol>
+
+                <div class="relative">
+                    <button type="button" onclick="copyAppsScript()" class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-white text-[11px] font-medium flex items-center gap-1 transition">
+                        <i data-lucide="copy" class="w-3 h-3"></i>
+                        <span id="copyScriptBtn">Salin Kode</span>
+                    </button>
+                    <pre id="appsScriptCode" class="bg-slate-900 text-emerald-300 p-4 rounded-xl text-[11px] font-mono overflow-x-auto leading-relaxed">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Refleksi6B");
+  if (!sheet) {
+    sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  }
+  var data = JSON.parse(e.postData.contents);
+  
+  // Buat header otomatis jika baris pertama masih kosong
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow([
+      "Waktu Kirim", "Nama Siswa", "Nama Orang Tua",
+      "Rating Belajar (1-5)", "Rating Akhlak (1-5)", "Aktivitas Favorit",
+      "Tantangan Belajar", "Rating Wali Kelas (1-5)", "Apresiasi",
+      "Saran & Harapan", "Pesan & Doa"
+    ]);
+  }
+  
+  sheet.appendRow([
+    new Date(),
+    data.namaAnanda,
+    data.namaOrangTua,
+    data.ratingBelajar, data.ratingAkhlak, data.aktivitasFavorit,
+    data.tantanganBelajar, data.ratingWaliKelas, data.apresiasi,
+    data.saran, data.doaPesan
+  ]);
+  
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: "success" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+                </div>
+
+                <ol start="4" class="list-decimal list-inside space-y-2">
+                    <li>Klik <strong>Deploy &rarr; New Deployment</strong>. Pilih jenis <strong>Web app</strong>.</li>
+                    <li>Pada bagian <em>Who has access</em>, pilih <strong>Anyone</strong> (Siapa saja). Klik <strong>Deploy</strong>.</li>
+                    <li>Salin URL Web App yang muncul, lalu tempelkan ke variabel <code class="px-1.5 py-0.5 rounded bg-slate-100 text-brand-teal font-mono text-xs">SCRIPT_URL</code> di dalam kode HTML file ini.</li>
+                </ol>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button type="button" onclick="closeGuideModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition">
+                    Mengerti, Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // KONFIGURASI GOOGLE SHEETS
+        // Ganti teks di bawah ini dengan URL Web App dari Google Apps Script Anda
+        // =========================================================================
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx8FmG_J7tWA6yWjXQCq4qotKFFpKsb1x9hskVgxJ4w-dKKoorNNO0jkj231jY4Acg5AA/exec";
+
+        // Deteksi mode demo atau mode online
+        const isDemoMode = !SCRIPT_URL || SCRIPT_URL.includes("MASUKKAN_URL");
+
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // Update badge status koneksi di header
+        const modeBadge = document.getElementById('modeBadge');
+        if (!isDemoMode) {
+            modeBadge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-[11px] font-medium";
+            modeBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Terhubung ke Sheets</span>`;
+        }
+
+        // State Stepper
+        let currentStep = 1;
+        const totalSteps = 3;
+        const stepLabels = {
+            1: "Bagian 1 dari 3: Data Diri",
+            2: "Bagian 2 dari 3: Perkembangan",
+            3: "Bagian 3 dari 3: Apresiasi & Doa"
+        };
+
+        // Fungsi menampilkan peringatan inline (tanpa alert())
+        function showAlert(msg) {
+            const alertBox = document.getElementById('toastAlert');
+            const alertText = document.getElementById('toastAlertText');
+            alertText.textContent = msg;
+            alertBox.classList.remove('hidden');
+            alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => {
+                alertBox.classList.add('hidden');
+            }, 4000);
+        }
+
+        function hideAlert() {
+            document.getElementById('toastAlert').classList.add('hidden');
+        }
+
+        // Update UI Progress Bar & Dots
+        function updateProgress() {
+            const percent = Math.round((currentStep / totalSteps) * 100);
+            document.getElementById('progressBar').style.width = `${percent}%`;
+            document.getElementById('stepLabel').textContent = stepLabels[currentStep];
+            document.getElementById('stepPercent').textContent = `${percent}%`;
+
+            for (let i = 1; i <= totalSteps; i++) {
+                const dot = document.getElementById(`dot-${i}`);
+                const circle = dot.querySelector('span:first-child');
+                if (i < currentStep) {
+                    dot.className = "flex items-center gap-1.5 text-[11px] font-medium text-brand-emerald";
+                    circle.className = "w-5 h-5 rounded-full bg-brand-emerald text-white flex items-center justify-center text-[10px]";
+                    circle.innerHTML = "✓";
+                } else if (i === currentStep) {
+                    dot.className = "flex items-center gap-1.5 text-[11px] font-semibold text-brand-teal";
+                    circle.className = "w-5 h-5 rounded-full bg-brand-teal text-white flex items-center justify-center text-[10px]";
+                    circle.textContent = i;
+                } else {
+                    dot.className = "flex items-center gap-1.5 text-[11px] font-medium text-slate-400";
+                    circle.className = "w-5 h-5 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-[10px]";
+                    circle.textContent = i;
+                }
+            }
+        }
+
+        // Validasi per step
+        function validateStep(step) {
+            hideAlert();
+            if (step === 1) {
+                const namaAnanda = document.getElementById('namaAnanda').value.trim();
+                const namaOrangTua = document.getElementById('namaOrangTua').value.trim();
+                if (!namaAnanda) {
+                    showAlert("Mohon pilih Nama Siswa dari dropdown terlebih dahulu.");
+                    return false;
+                }
+                if (!namaOrangTua) {
+                    showAlert("Mohon masukkan Nama Orang Tua terlebih dahulu.");
+                    return false;
+                }
+            } else if (step === 2) {
+                const ratingBelajar = document.getElementById('ratingBelajar').value;
+                const ratingAkhlak = document.getElementById('ratingAkhlak').value;
+                if (!ratingBelajar || !ratingAkhlak) {
+                    showAlert("Mohon pilih skala penilaian (1-5) untuk antusiasme belajar dan akhlak ananda.");
+                    return false;
+                }
+            } else if (step === 3) {
+                const ratingWaliKelas = document.getElementById('ratingWaliKelas').value;
+                if (!ratingWaliKelas) {
+                    showAlert("Mohon pilih skala penilaian (1-5) untuk komunikasi & pendampingan Wali Kelas 6B.");
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function nextStep(step) {
+            if (!validateStep(step)) return;
+            document.getElementById(`step-${step}`).classList.remove('active');
+            currentStep = step + 1;
+            document.getElementById(`step-${currentStep}`).classList.add('active');
+            updateProgress();
+            window.scrollTo({ top: 120, behavior: 'smooth' });
+        }
+
+        function prevStep(step) {
+            hideAlert();
+            document.getElementById(`step-${step}`).classList.remove('active');
+            currentStep = step - 1;
+            document.getElementById(`step-${currentStep}`).classList.add('active');
+            updateProgress();
+        }
+
+        // Event listener untuk tombol rating interaktif
+        document.querySelectorAll('[data-rating-group]').forEach(group => {
+            const inputId = group.getAttribute('data-rating-group');
+            const buttons = group.querySelectorAll('.rating-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    buttons.forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    document.getElementById(inputId).value = btn.getAttribute('data-value');
+                });
+            });
+        });
+
+        // Simpan data terakhir untuk fitur salin ringkasan
+        let lastSubmittedData = null;
+
+        // Submit Form Handler
+        document.getElementById('reflectionForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!validateStep(3)) return;
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Mengirim...</span>`;
+            lucide.createIcons();
+
+            const payload = {
+                timestamp: new Date().toISOString(),
+                namaAnanda: document.getElementById('namaAnanda').value.trim(),
+                namaOrangTua: document.getElementById('namaOrangTua').value.trim(),
+                ratingBelajar: document.getElementById('ratingBelajar').value,
+                ratingAkhlak: document.getElementById('ratingAkhlak').value,
+                aktivitasFavorit: document.getElementById('aktivitasFavorit').value.trim() || "-",
+                tantanganBelajar: document.getElementById('tantanganBelajar').value.trim() || "-",
+                ratingWaliKelas: document.getElementById('ratingWaliKelas').value,
+                apresiasi: document.getElementById('apresiasi').value.trim() || "-",
+                saran: document.getElementById('saran').value.trim() || "-",
+                doaPesan: document.getElementById('doaPesan').value.trim() || "-"
+            };
+
+            try {
+                if (isDemoMode) {
+                    // Simulasi pengiriman & simpan ke localStorage
+                    await new Promise(resolve => setTimeout(resolve, 900));
+                    const saved = JSON.parse(localStorage.getItem('refleksi_6b_demo') || '[]');
+                    saved.push(payload);
+                    localStorage.setItem('refleksi_6b_demo', JSON.stringify(saved));
+                    document.getElementById('demoNotice').classList.remove('hidden');
+                } else {
+                    // Kirim ke Google Apps Script Web App
+                    await fetch(SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                }
+
+                lastSubmittedData = payload;
+                showSuccessScreen(payload);
+            } catch (err) {
+                console.error(err);
+                showAlert("Terjadi kendala koneksi saat mengirim data. Silakan coba lagi.");
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<i data-lucide="send" class="w-4 h-4"></i><span>Kirim Refleksi Sekarang</span>`;
+                lucide.createIcons();
+            }
+        });
+
+        function showSuccessScreen(data) {
+            document.getElementById('reflectionForm').classList.add('hidden');
+            document.getElementById('progressContainer').classList.add('hidden');
+            document.getElementById('successStudentName').textContent = data.namaAnanda;
+            document.getElementById('summaryOrangTua').textContent = data.namaOrangTua;
+            document.getElementById('summaryBelajar').textContent = `${data.ratingBelajar} / 5`;
+            document.getElementById('summaryAkhlak').textContent = `${data.ratingAkhlak} / 5`;
+            document.getElementById('summaryWaliKelas').textContent = `${data.ratingWaliKelas} / 5`;
+            document.getElementById('successScreen').classList.remove('hidden');
+
+            // Animasi Konfeti
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 85,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#0F766E', '#10B981', '#F59E0B', '#38BDF8']
+                });
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetForm() {
+            document.getElementById('reflectionForm').reset();
+            document.querySelectorAll('.rating-btn').forEach(b => b.classList.remove('selected'));
+            document.getElementById('ratingBelajar').value = '';
+            document.getElementById('ratingAkhlak').value = '';
+            document.getElementById('ratingWaliKelas').value = '';
+            
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `<i data-lucide="send" class="w-4 h-4"></i><span>Kirim Refleksi Sekarang</span>`;
+            lucide.createIcons();
+
+            document.getElementById('successScreen').classList.add('hidden');
+            document.getElementById('reflectionForm').classList.remove('hidden');
+            document.getElementById('progressContainer').classList.remove('hidden');
+            document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+            currentStep = 1;
+            document.getElementById('step-1').classList.add('active');
+            updateProgress();
+        }
+
+        // Helper Copy Clipboard (iFrame safe)
+        function copyTextFallback(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(ta);
+        }
+
+        function copySummary() {
+            if (!lastSubmittedData) return;
+            const d = lastSubmittedData;
+            const text = `Ringkasan Refleksi Akhir Semester Wali Murid Kelas 6B (2026/2027)\n` +
+                         `Nama Siswa: ${d.namaAnanda}\n` +
+                         `Nama Orang Tua: ${d.namaOrangTua}\n` +
+                         `Antusiasme Belajar: ${d.ratingBelajar}/5\n` +
+                         `Akhlak & Ibadah: ${d.ratingAkhlak}/5\n` +
+                         `Komunikasi Wali Kelas: ${d.ratingWaliKelas}/5\n` +
+                         `Pesan & Doa: ${d.doaPesan}`;
+            copyTextFallback(text);
+            const btn = document.getElementById('copyBtnText');
+            btn.textContent = "Tersalin!";
+            setTimeout(() => btn.textContent = "Salin Ringkasan", 2000);
+        }
+
+        // Modal Functions
+        function openGuideModal() {
+            const modal = document.getElementById('guideModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeGuideModal() {
+            const modal = document.getElementById('guideModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyAppsScript() {
+            const code = document.getElementById('appsScriptCode').innerText;
+            copyTextFallback(code);
+            const btn = document.getElementById('copyScriptBtn');
+            btn.textContent = "Tersalin!";
+            setTimeout(() => btn.textContent = "Salin Kode", 2000);
+        }
+    </script>
+</body>
+</html>
